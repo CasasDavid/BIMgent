@@ -138,12 +138,18 @@ if __name__ == "__main__":
 
     env_cfg_path = Path(args.envConfig).expanduser()
 
-    # Determine floorplan path and task description
+    # Determine input mode
     if args.floorplanPath:
         floorplan_path = args.floorplanPath
-        task_desc = args.taskDescription or "Please create a building based on the provided floorplan"
+        task_desc = args.taskDescription or (
+            "Please create a building based on the provided floorplan"
+        )
+
+    elif args.taskDescription:
+        floorplan_path = None
+        task_desc = args.taskDescription
+
     else:
-        # Interactive prompt
         floorplan_path, task_desc = prompt_for_task_description()
 
     # Persist details to the JSON config

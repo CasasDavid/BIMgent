@@ -1,0 +1,47 @@
+{
+  "env_name": "Autodesk Revit 2027.3",
+  "sub_path": "revit",
+  "env_short_name": "revit",
+  "env_path": "C:/Program Files/Autodesk/Revit 2027/Revit.exe",
+  "task_description_list": [
+    {
+      "id": 1,
+      "task_description": "The building has 1 floor based on the provided layout.",
+      "sub_task_description_list": []
+    }
+  ],
+  "floorplan_image_path": {
+    "floorplan": "mini_building_benchmark/scaled_images/1floor/cubicasa1.png"
+  },
+  "models_path": {
+    "deep_floorplan": "<path>/deep_floorplan/pretrained",
+    "omini": "../../models/omni/icon_detect/model.pt",
+    "Florence2": "../../models/omni/icon_caption_florence"
+  },
+  "panel_coordinates": {
+    "design_panel": [
+      471,
+      250,
+      979,
+      974
+    ],
+    "tool_panel": [
+      0,
+      215,
+      250,
+      350
+    ],
+    "object_info": [
+      1600,
+      187,
+      1920,
+      1080
+    ],
+    "whole_panel": [
+      0,
+      0,
+      1920,
+      1080
+    ]
+  }
+}

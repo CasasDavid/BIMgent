@@ -41,3 +41,15 @@ Thumbs.db
 *.pt
 *.pb
 *.onnx
+
+# Revit experiments
+experiments/input/
+experiments/output/
+
+# Python environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Credentials
+.env

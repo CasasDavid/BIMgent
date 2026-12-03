@@ -25,8 +25,9 @@ paddle_ocr = PaddleOCR(
     use_textline_orientation=False,
     use_doc_orientation_classify=False,
     use_doc_unwarping=False,
-    text_recognition_batch_size=1024,
+    text_recognition_batch_size=16 , #1024,
     device='cpu',  # using cuda will conflict with pytorch in the same process
+    enable_mkldnn=True,
 )
 
 

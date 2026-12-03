@@ -31,7 +31,7 @@ class LLMProvider:
     # Model registry — change these to swap models across the pipeline
     # ------------------------------------------------------------------
     MODEL_PLANNING      = "gemini-2.5-pro"            # high / low-level planning
-    MODEL_VISION        = "gemini-2.5-flash"           # action generation & supervision
+    MODEL_VISION =  "gemini-3.6-flash"           # action generation & supervision
     MODEL_UNDERSTANDING = "gemini-3.1-pro-preview"     # floorplan interpretation
 
     def __init__(self):

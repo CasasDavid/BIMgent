@@ -1,6 +1,9 @@
+
 import re
+from pathlib import Path
 from string import Template
 
+from conf.config import Config
 from BIMgent.provider.loop_providers.llm_provider import LLMProvider
 
 
@@ -12,11 +15,24 @@ class VisionDrivenAgentsProvider():
         self.task_description = task_description
         self.llm = LLMProvider()
 
+        # Load software-specific prompt directory
+        self.config = Config()
+
+        self.prompt_dir = (
+            Path("res")
+            / self.config.env_short_name.lower()
+            / "prompts"
+        )
+
     def oversee(self, screenshot_path, current_sub_step, executed_actions):
 
         image_part = LLMProvider.read_image(screenshot_path)
 
-        with open("res/vectorworks/prompts/vision_driven_supervisor.prompt", "r", encoding="utf-8") as f:
+        with open(
+            self.prompt_dir / "vision_driven_supervisor.prompt",
+            "r",
+            encoding="utf-8"
+        ) as f:
             prompt_text = f.read()
 
         prompt = Template(prompt_text).substitute(
@@ -25,8 +41,13 @@ class VisionDrivenAgentsProvider():
         )
 
         message = self.llm.call(
-            LLMProvider.MODEL_VISION, [prompt, image_part], top_p=0.95
+            LLMProvider.MODEL_VISION,
+            [prompt, image_part],
+            top_p=0.95
         )
+
+        if not message:
+            raise RuntimeError("Supervisor LLM returned no response.")
 
         print(message)
 
@@ -45,9 +66,20 @@ class VisionDrivenAgentsProvider():
 
         return approved_value, reasons
 
-    def action_generate(self, description, full_path, meta_info, reasons, previous_working_process):
+    def action_generate(
+        self,
+        description,
+        full_path,
+        meta_info,
+        reasons,
+        previous_working_process
+    ):
 
-        with open("res/vectorworks/prompts/vision_driven_action_generator.prompt", "r", encoding="utf-8") as f:
+        with open(
+            self.prompt_dir / "vision_driven_action_generator.prompt",
+            "r",
+            encoding="utf-8"
+        ) as f:
             prompt_text = f.read()
 
         prompt = Template(prompt_text).substitute(
@@ -60,10 +92,21 @@ class VisionDrivenAgentsProvider():
         image_part = LLMProvider.read_image(full_path)
 
         actions = self.llm.call(
-            LLMProvider.MODEL_VISION, [prompt, image_part], top_p=0.95
+            LLMProvider.MODEL_VISION,
+            [prompt, image_part],
+            top_p=0.95
         )
 
+        if not actions:
+            raise RuntimeError("Action Generator LLM returned no response.")
+
         print(actions)
-        actions = re.sub(r'^```json\s*|\s*```$', '', actions.strip(), flags=re.MULTILINE)
+
+        actions = re.sub(
+            r'^```json\s*|\s*```$',
+            '',
+            actions.strip(),
+            flags=re.MULTILINE
+        )
 
         return actions
